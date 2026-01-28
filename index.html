@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Rock, Paper, Scissors</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Score -->
+    <header class="header">
+      <div class="logo">
+        <img src="./images/logo.svg" alt="Rock Paper Scissors" id="logo-img">
+      </div>
+      <div class="score-board">
+        <div class="score-label">Score</div>
+        <div class="score-value" id="score">0</div>
+      </div>
+    </header>
+
+    <!-- Game Mode Toggle -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="original-mode">Original</button>
+      <button class="mode-btn" id="bonus-mode">Bonus</button>
+    </div>
+
+    <!-- Game Area -->
+    <main class="game-area">
+      <!-- Step 1: Choice Selection (Original) -->
+      <div class="choice-selection" id="choice-selection">
+        <div class="choice-btn-wrapper" data-choice="paper">
+          <button class="choice-btn paper" aria-label="Paper">
+            <img src="./images/icon-paper.svg" alt="Paper">
+          </button>
+        </div>
+        <div class="choice-btn-wrapper" data-choice="scissors">
+          <button class="choice-btn scissors" aria-label="Scissors">
+            <img src="./images/icon-scissors.svg" alt="Scissors">
+          </button>
+        </div>
+        <div class="choice-btn-wrapper" data-choice="rock">
+          <button class="choice-btn rock" aria-label="Rock">
+            <img src="./images/icon-rock.svg" alt="Rock">
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 1: Choice Selection (Bonus - Pentagon) -->
+      <div class="choice-selection bonus" id="choice-selection-bonus" style="display: none;">
+        <div class="choice-btn-wrapper" data-choice="scissors">
+          <button class="choice-btn scissors" aria-label="Scissors">
+            <img src="./images/icon-scissors.svg" alt="Scissors">
+          </button>
+        </div>
+        <div class="choice-btn-wrapper" data-choice="spock">
+          <button class="choice-btn spock" aria-label="Spock">
+            <img src="./images/icon-spock.svg" alt="Spock">
+          </button>
+        </div>
+        <div class="choice-btn-wrapper" data-choice="paper">
+          <button class="choice-btn paper" aria-label="Paper">
+            <img src="./images/icon-paper.svg" alt="Paper">
+          </button>
+        </div>
+        <div class="choice-btn-wrapper" data-choice="lizard">
+          <button class="choice-btn lizard" aria-label="Lizard">
+            <img src="./images/icon-lizard.svg" alt="Lizard">
+          </button>
+        </div>
+        <div class="choice-btn-wrapper" data-choice="rock">
+          <button class="choice-btn rock" aria-label="Rock">
+            <img src="./images/icon-rock.svg" alt="Rock">
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 & 3: Battle Result -->
+      <div class="battle-result" id="battle-result" style="display: none;">
+        <div class="player-choice">
+          <div class="choice-label">You Picked</div>
+          <div class="choice-display" id="player-choice-display">
+            <button class="choice-btn large" id="player-choice-btn">
+              <img id="player-choice-img" src="" alt="">
+            </button>
+          </div>
+        </div>
+        <div class="result-message" id="result-message">
+          <div class="result-text" id="result-text"></div>
+          <button class="play-again-btn" id="play-again-btn">Play Again</button>
+        </div>
+        <div class="house-choice">
+          <div class="choice-label">The House Picked</div>
+          <div class="choice-display" id="house-choice-display">
+            <div class="empty-choice" id="house-empty-choice"></div>
+            <button class="choice-btn large" id="house-choice-btn" style="display: none;">
+              <img id="house-choice-img" src="" alt="">
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rules Button -->
+    <button class="rules-btn" id="rules-btn">Rules</button>
+
+    <!-- Rules Modal -->
+    <div class="modal-overlay" id="modal-overlay" style="display: none;">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title">Rules</h2>
+          <button class="modal-close" id="modal-close" aria-label="Close rules">
+            <img src="./images/icon-close.svg" alt="Close">
+          </button>
+        </div>
+        <div class="modal-content">
+          <img src="./images/image-rules.svg" alt="Game Rules" id="rules-img">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/Game.js"></script>
+  <script src="js/UI.js"></script>
+  <script src="js/App.js"></script>
+</body>
+</html>
